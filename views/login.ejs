@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prijava</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/">Auth App</a><a href="/register">Registracija</a></nav>
+
+  <main class="card">
+    <h1>Prijava</h1>
+    <% if (registered) { %><p class="success">Registracija je uspješna. Sada se možete prijaviti.</p><% } %>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form action="/login" method="POST">
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Lozinka</label>
+      <input type="password" name="password" required>
+
+      <button type="submit">Prijavi se</button>
+    </form>
+    <p class="hint">Demo admin: <b>admin@example.com</b> / <b>Admin123!</b></p>
+  </main>
+</body>
+</html>

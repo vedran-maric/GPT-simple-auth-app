@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Početna</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Auth App</a>
+    <% if (user) { %>
+      <a href="/profile">Profil</a>
+      <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+      <form action="/logout" method="POST"><button>Odjava</button></form>
+    <% } else { %>
+      <a href="/login">Prijava</a>
+      <a href="/register">Registracija</a>
+    <% } %>
+  </nav>
+
+  <main class="card">
+    <h1>Jednostavna web aplikacija</h1>
+    <p>Ova aplikacija ima registraciju, prijavu, profil korisnika i administratorsku stranicu.</p>
+    <% if (!user) { %>
+      <a class="button" href="/register">Kreiraj račun</a>
+    <% } else { %>
+      <a class="button" href="/profile">Otvori profil</a>
+    <% } %>
+  </main>
+</body>
+</html>

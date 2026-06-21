@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registracija</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/">Auth App</a><a href="/login">Prijava</a></nav>
+
+  <main class="card">
+    <h1>Registracija</h1>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form action="/register" method="POST">
+      <label>Ime</label>
+      <input name="name" value="<%= values.name || '' %>" required minlength="2" maxlength="60">
+
+      <label>Email</label>
+      <input type="email" name="email" value="<%= values.email || '' %>" required>
+
+      <label>Lozinka</label>
+      <input type="password" name="password" required minlength="8">
+      <small>Lozinka mora imati najmanje 8 znakova.</small>
+
+      <button type="submit">Registriraj se</button>
+    </form>
+  </main>
+</body>
+</html>

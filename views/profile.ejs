@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Auth App</a>
+    <a href="/profile">Profil</a>
+    <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+    <form action="/logout" method="POST"><button>Odjava</button></form>
+  </nav>
+
+  <main class="card">
+    <h1>Profil korisnika</h1>
+    <p><b>ID:</b> <%= profileUser.id %></p>
+    <p><b>Ime:</b> <%= profileUser.name %></p>
+    <p><b>Email:</b> <%= profileUser.email %></p>
+    <p><b>Uloga:</b> <%= profileUser.role %></p>
+    <p><b>Datum registracije:</b> <%= profileUser.created_at %></p>
+  </main>
+</body>
+</html>

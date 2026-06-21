@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Auth App</a>
+    <a href="/profile">Profil</a>
+    <a href="/admin">Admin</a>
+    <form action="/logout" method="POST"><button>Odjava</button></form>
+  </nav>
+
+  <main class="card wide">
+    <h1>Administratorska stranica</h1>
+    <p>Popis svih registriranih korisnika.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ime</th>
+          <th>Email</th>
+          <th>Uloga</th>
+          <th>Registriran</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function(u) { %>
+          <tr>
+            <td><%= u.id %></td>
+            <td><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td><%= u.role %></td>
+            <td><%= u.created_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
